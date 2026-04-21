@@ -1,0 +1,1460 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>برمج - تعليم البرمجة لذوي الاحتياجات الخاصة</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+    /* style.css */
+
+/* إعادة ضبط وإعدادات عامة */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --primary-color: #4361ee;
+    --secondary-color: #3a0ca3;
+    --accent-color: #4cc9f0;
+    --light-color: #f8f9fa;
+    --dark-color: #212529;
+    --success-color: #4CAF50;
+    --warning-color: #FF9800;
+    --danger-color: #F44336;
+    --gray-color: #6c757d;
+    --border-radius: 8px;
+    --box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    --transition: all 0.3s ease;
+}
+
+/* إعدادات إمكانية الوصول */
+body {
+    font-family: 'Cairo', sans-serif;
+    font-size: 16px;
+    line-height: 1.6;
+    color: var(--dark-color);
+    background-color: var(--light-color);
+    transition: var(--transition);
+    overflow-x: hidden;
+}
+
+body.high-contrast {
+    background-color: #000;
+    color: #fff;
+}
+
+body.high-contrast .navbar,
+body.high-contrast .footer {
+    background-color: #111;
+}
+
+.container {
+    width: 100%;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+/* تحسينات للقراءة */
+h1, h2, h3, h4 {
+    line-height: 1.3;
+    margin-bottom: 1rem;
+}
+
+p {
+    margin-bottom: 1rem;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+ul {
+    list-style: none;
+}
+
+button {
+    cursor: pointer;
+    font-family: 'Cairo', sans-serif;
+}
+
+img {
+    max-width: 100%;
+    height: auto;
+}
+
+/* شريط التنقل */
+.navbar {
+    background-color: var(--primary-color);
+    color: white;
+    padding: 1rem 0;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    box-shadow: var(--box-shadow);
+}
+
+.navbar .container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    font-size: 1.8rem;
+    font-weight: 700;
+}
+
+.nav-links {
+    display: flex;
+    gap: 1.5rem;
+}
+
+.nav-links a {
+    padding: 0.5rem 1rem;
+    border-radius: var(--border-radius);
+    transition: var(--transition);
+}
+
+.nav-links a:hover,
+.nav-links a.active {
+    background-color: rgba(255, 255, 255, 0.2);
+}
+
+.menu-toggle {
+    display: none;
+    background: none;
+    border: none;
+    color: white;
+    font-size: 1.5rem;
+}
+
+/* قسم البطل */
+.hero {
+    padding: 4rem 0;
+    background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+}
+
+.hero .container {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 3rem;
+}
+
+.hero-content {
+    flex: 1;
+}
+
+.hero-content h1 {
+    font-size: 2.5rem;
+    margin-bottom: 1.5rem;
+}
+
+.highlight {
+    color: var(--primary-color);
+    position: relative;
+    display: inline-block;
+}
+
+.highlight::after {
+    content: '';
+    position: absolute;
+    bottom: 5px;
+    left: 0;
+    width: 100%;
+    height: 8px;
+    background-color: var(--accent-color);
+    opacity: 0.4;
+    z-index: -1;
+}
+
+.hero-content p {
+    font-size: 1.2rem;
+    margin-bottom: 2rem;
+    color: var(--gray-color);
+}
+
+.hero-buttons {
+    display: flex;
+    gap: 1rem;
+    flex-wrap: wrap;
+}
+
+.hero-image {
+    flex: 1;
+    text-align: center;
+}
+
+.hero-image img {
+    border-radius: var(--border-radius);
+    box-shadow: var(--box-shadow);
+}
+
+/* أزرار عامة */
+.btn {
+    padding: 0.8rem 1.5rem;
+    border-radius: var(--border-radius);
+    font-weight: 600;
+    transition: var(--transition);
+    border: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+}
+
+.btn-primary {
+    background-color: var(--primary-color);
+    color: white;
+}
+
+.btn-primary:hover {
+    background-color: var(--secondary-color);
+    transform: translateY(-3px);
+}
+
+.btn-secondary {
+    background-color: transparent;
+    color: var(--primary-color);
+    border: 2px solid var(--primary-color);
+}
+
+.btn-secondary:hover {
+    background-color: var(--primary-color);
+    color: white;
+}
+
+.btn-outline {
+    background-color: transparent;
+    color: var(--primary-color);
+    border: 2px solid var(--primary-color);
+}
+
+.btn-outline:hover {
+    background-color: var(--primary-color);
+    color: white;
+}
+
+/* شريط إمكانية الوصول */
+.accessibility-bar {
+    background-color: #f1f5f9;
+    padding: 1rem 0;
+    border-top: 1px solid #e2e8f0;
+    border-bottom: 1px solid #e2e8f0;
+}
+
+.accessibility-bar h3 {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin-bottom: 1rem;
+    color: var(--secondary-color);
+}
+
+.accessibility-options {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+}
+
+.access-btn {
+    padding: 0.5rem 1rem;
+    background-color: white;
+    border: 1px solid #cbd5e1;
+    border-radius: var(--border-radius);
+    transition: var(--transition);
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.access-btn:hover {
+    background-color: var(--primary-color);
+    color: white;
+    border-color: var(--primary-color);
+}
+
+/* قسم الدروس */
+.section-title {
+    text-align: center;
+    font-size: 2rem;
+    margin-bottom: 1rem;
+    color: var(--secondary-color);
+}
+
+.section-subtitle {
+    text-align: center;
+    color: var(--gray-color);
+    margin-bottom: 2rem;
+    max-width: 700px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.courses {
+    padding: 4rem 0;
+}
+
+.course-filters {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-bottom: 2rem;
+}
+
+.filter-btn {
+    padding: 0.6rem 1.2rem;
+    background-color: white;
+    border: 1px solid #cbd5e1;
+    border-radius: 30px;
+    transition: var(--transition);
+}
+
+.filter-btn:hover,
+.filter-btn.active {
+    background-color: var(--primary-color);
+    color: white;
+    border-color: var(--primary-color);
+}
+
+.courses-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 1.5rem;
+}
+
+.course-card {
+    background-color: white;
+    border-radius: var(--border-radius);
+    overflow: hidden;
+    box-shadow: var(--box-shadow);
+    transition: var(--transition);
+}
+
+.course-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.15);
+}
+
+.course-image {
+    height: 180px;
+    overflow: hidden;
+}
+
+.course-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: var(--transition);
+}
+
+.course-card:hover .course-image img {
+    transform: scale(1.05);
+}
+
+.course-content {
+    padding: 1.5rem;
+}
+
+.course-tags {
+    display: flex;
+    gap: 0.5rem;
+    margin-bottom: 1rem;
+    flex-wrap: wrap;
+}
+
+.course-tag {
+    padding: 0.3rem 0.8rem;
+    background-color: #e9ecef;
+    border-radius: 20px;
+    font-size: 0.8rem;
+}
+
+.course-tag.visual {
+    background-color: #e3f2fd;
+    color: #1565c0;
+}
+
+.course-tag.hearing {
+    background-color: #f3e5f5;
+    color: #7b1fa2;
+}
+
+.course-tag.motor {
+    background-color: #e8f5e9;
+    color: #2e7d32;
+}
+
+.course-tag.cognitive {
+    background-color: #fff3e0;
+    color: #ef6c00;
+}
+
+.course-content h3 {
+    font-size: 1.3rem;
+    margin-bottom: 0.8rem;
+}
+
+.course-content p {
+    color: var(--gray-color);
+    margin-bottom: 1.5rem;
+}
+
+.course-meta {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 1rem;
+}
+
+.course-duration {
+    display: flex;
+    align-items: center;
+    gap: 0.3rem;
+    color: var(--gray-color);
+    font-size: 0.9rem;
+}
+
+/* قسم الأدوات */
+.tools {
+    padding: 4rem 0;
+    background-color: #f8f9fa;
+}
+
+.tools-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 2rem;
+    margin-top: 2rem;
+}
+
+.tool-card {
+    background-color: white;
+    padding: 2rem;
+    border-radius: var(--border-radius);
+    box-shadow: var(--box-shadow);
+    text-align: center;
+    transition: var(--transition);
+}
+
+.tool-card:hover {
+    transform: translateY(-5px);
+}
+
+.tool-icon {
+    width: 70px;
+    height: 70px;
+    background-color: #e3f2fd;
+    color: var(--primary-color);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 1.5rem;
+    font-size: 1.8rem;
+}
+
+.tool-card h3 {
+    margin-bottom: 1rem;
+}
+
+.tool-card p {
+    color: var(--gray-color);
+    margin-bottom: 1.5rem;
+}
+
+/* قسم عن الموقع */
+.about {
+    padding: 4rem 0;
+}
+
+.about-content {
+    display: flex;
+    align-items: center;
+    gap: 3rem;
+    margin-top: 2rem;
+}
+
+.about-text {
+    flex: 1;
+}
+
+.about-image {
+    flex: 1;
+}
+
+.about-image img {
+    border-radius: var(--border-radius);
+    box-shadow: var(--box-shadow);
+}
+
+.features {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+    gap: 1.5rem;
+    margin-top: 2rem;
+}
+
+.feature {
+    padding: 1.5rem;
+    background-color: #f8f9fa;
+    border-radius: var(--border-radius);
+    text-align: center;
+}
+
+.feature i {
+    font-size: 2rem;
+    color: var(--primary-color);
+    margin-bottom: 1rem;
+}
+
+.feature h4 {
+    margin-bottom: 0.5rem;
+}
+
+.feature p {
+    font-size: 0.9rem;
+    color: var(--gray-color);
+}
+
+/* النماذج المنبثقة */
+.code-editor-modal,
+.keyboard-modal {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.5);
+    z-index: 2000;
+    align-items: center;
+    justify-content: center;
+}
+
+.modal-content {
+    background-color: white;
+    width: 90%;
+    max-width: 800px;
+    border-radius: var(--border-radius);
+    overflow: hidden;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+}
+
+.modal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1.5rem;
+    background-color: var(--primary-color);
+    color: white;
+}
+
+.close-btn {
+    background: none;
+    border: none;
+    color: white;
+    font-size: 2rem;
+    cursor: pointer;
+}
+
+.modal-body {
+    padding: 1.5rem;
+}
+
+.code-toolbar {
+    display: flex;
+    gap: 0.5rem;
+    margin-bottom: 1rem;
+    flex-wrap: wrap;
+}
+
+.code-btn {
+    padding: 0.6rem 1rem;
+    background-color: #f1f5f9;
+    border: 1px solid #cbd5e1;
+    border-radius: var(--border-radius);
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.code-btn:hover {
+    background-color: var(--primary-color);
+    color: white;
+}
+
+#codeArea {
+    width: 100%;
+    height: 300px;
+    padding: 1rem;
+    font-family: 'Courier New', monospace;
+    font-size: 1rem;
+    border: 1px solid #cbd5e1;
+    border-radius: var(--border-radius);
+    margin-bottom: 1rem;
+    resize: vertical;
+    direction: ltr;
+}
+
+.code-output {
+    border: 1px solid #cbd5e1;
+    border-radius: var(--border-radius);
+    padding: 1rem;
+    background-color: #f8f9fa;
+    min-height: 100px;
+}
+
+/* لوحة المفاتيح الافتراضية */
+.keyboard-container {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    margin-bottom: 1rem;
+}
+
+.keyboard-row {
+    display: flex;
+    justify-content: center;
+    gap: 0.3rem;
+}
+
+.keyboard-key {
+    padding: 1rem;
+    min-width: 50px;
+    background-color: #f1f5f9;
+    border: 1px solid #cbd5e1;
+    border-radius: var(--border-radius);
+    text-align: center;
+    transition: var(--transition);
+}
+
+.keyboard-key:hover {
+    background-color: var(--primary-color);
+    color: white;
+}
+
+.keyboard-key.space {
+    min-width: 300px;
+}
+
+.keyboard-text input {
+    width: 100%;
+    padding: 1rem;
+    border: 1px solid #cbd5e1;
+    border-radius: var(--border-radius);
+    font-size: 1.1rem;
+}
+
+/* التذييل */
+footer {
+    background-color: var(--dark-color);
+    color: white;
+    padding: 3rem 0 1.5rem;
+}
+
+.footer-content {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 2rem;
+    margin-bottom: 2rem;
+}
+
+.footer-logo h3 {
+    font-size: 1.8rem;
+    margin-bottom: 0.5rem;
+}
+
+.footer-links h4,
+.footer-contact h4 {
+    margin-bottom: 1rem;
+    font-size: 1.2rem;
+}
+
+.footer-links {
+    display: flex;
+    flex-direction: column;
+    gap: 0.8rem;
+}
+
+.footer-links a:hover {
+    color: var(--accent-color);
+}
+
+.footer-contact p {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin-bottom: 0.8rem;
+}
+
+.social-icons {
+    display: flex;
+    gap: 1rem;
+    margin-top: 1rem;
+}
+
+.social-icons a {
+    width: 40px;
+    height: 40px;
+    background-color: rgba(255, 255, 255, 0.1);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: var(--transition);
+}
+
+.social-icons a:hover {
+    background-color: var(--primary-color);
+    transform: translateY(-3px);
+}
+
+.footer-bottom {
+    text-align: center;
+    padding-top: 1.5rem;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    color: rgba(255, 255, 255, 0.7);
+    font-size: 0.9rem;
+}
+
+/* تصميم متجاوب */
+@media (max-width: 992px) {
+    .hero .container {
+        flex-direction: column;
+        text-align: center;
+    }
+    
+    .about-content {
+        flex-direction: column;
+    }
+    
+    .hero-content h1 {
+        font-size: 2rem;
+    }
+}
+
+@media (max-width: 768px) {
+    .nav-links {
+        display: none;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        width: 100%;
+        background-color: var(--primary-color);
+        flex-direction: column;
+        padding: 1rem;
+        box-shadow: 0 10px 15px rgba(0, 0, 0, 0.1);
+    }
+    
+    .nav-links.active {
+        display: flex;
+    }
+    
+    .menu-toggle {
+        display: block;
+    }
+    
+    .accessibility-options {
+        justify-content: center;
+    }
+    
+    .course-filters {
+        justify-content: flex-start;
+        overflow-x: auto;
+        padding-bottom: 0.5rem;
+    }
+    
+    .modal-content {
+        width: 95%;
+    }
+}
+
+@media (max-width: 480px) {
+    .hero-content h1 {
+        font-size: 1.8rem;
+    }
+    
+    .hero-buttons {
+        flex-direction: column;
+        align-items: center;
+    }
+    
+    .btn {
+        width: 100%;
+        justify-content: center;
+    }
+    
+    .section-title {
+        font-size: 1.8rem;
+    }
+    
+    .tools-grid,
+    .courses-grid {
+        grid-template-columns: 1fr;
+    }
+}
+    </style>
+</head>
+<body>
+    <!-- شريط التنقل -->
+    <nav class="navbar">
+        <div class="container">
+            <a href="#" class="logo">برمِج</a>
+            <div class="nav-links">
+                <a href="#home" class="active">الرئيسية</a>
+                <a href="#courses">الدروس</a>
+                <a href="#tools">الأدوات</a>
+                <a href="#accessibility">خيارات الوصول</a>
+                <a href="#about">عن الموقع</a>
+            </div>
+            <button class="menu-toggle" id="menuToggle" aria-label="فتح/إغلاق القائمة">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
+    </nav>
+
+    <!-- القسم الرئيسي -->
+    <section id="home" class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <h1>تعلم البرمجة بطريقة تناسب <span class="highlight">جميع القدرات</span></h1>
+                <p>منصة تعليمية مصممة خصيصًا لتعليم البرمجة لذوي الاحتياجات الخاصة بأسلوب مبسط وميسر.</p>
+                <div class="hero-buttons">
+                    <a href="#courses" class="btn btn-primary">ابدأ التعلم الآن</a>
+                    <a href="#about" class="btn btn-secondary">اعرف أكثر عنا</a>
+                </div>
+            </div>
+            <div class="hero-image">
+                <img src="https://images.unsplash.com/photo-1529107386315-e1a2ed48a620?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" alt="شخص يستخدم كمبيوتر لتعلم البرمجة">
+            </div>
+        </div>
+    </section>
+
+    <!-- خيارات إمكانية الوصول -->
+    <div class="accessibility-bar" id="accessibilityBar">
+        <div class="container">
+            <h3><i class="fas fa-universal-access"></i> خيارات إمكانية الوصول</h3>
+            <div class="accessibility-options">
+                <button class="access-btn" id="increaseFont" aria-label="تكبير الخط">
+                    <i class="fas fa-font"></i> تكبير الخط
+                </button>
+                <button class="access-btn" id="decreaseFont" aria-label="تصغير الخط">
+                    <i class="fas fa-font"></i> تصغير الخط
+                </button>
+                <button class="access-btn" id="highContrast" aria-label="تبديل التباين العالي">
+                    <i class="fas fa-adjust"></i> التباين العالي
+                </button>
+                <button class="access-btn" id="textToSpeech" aria-label="تشغيل تحويل النص إلى كلام">
+                    <i class="fas fa-volume-up"></i> النص إلى كلام
+                </button>
+                <button class="access-btn" id="stopSpeech" aria-label="إيقاف تحويل النص إلى كلام">
+                    <i class="fas fa-stop"></i> إيقاف الصوت
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- قسم الدروس -->
+    <section id="courses" class="courses">
+        <div class="container">
+            <h2 class="section-title">دروس البرمجة المخصصة</h2>
+            <p class="section-subtitle">اختر من بين مجموعة من الدروس المصممة خصيصًا لتلائم مختلف الاحتياجات</p>
+            
+            <div class="course-filters">
+                <button class="filter-btn active" data-filter="all">جميع الدروس</button>
+                <button class="filter-btn" data-filter="visual">تعليم بصري</button>
+                <button class="filter-btn" data-filter="hearing">تعليم سمعي</button>
+                <button class="filter-btn" data-filter="motor">تعليم حركي</button>
+                <button class="filter-btn" data-filter="cognitive">تعليم إدراكي</button>
+            </div>
+            
+            <div class="courses-grid">
+                <!-- سيتم ملء هذه الشبكة بالدروس عبر JavaScript -->
+            </div>
+        </div>
+    </section>
+
+    <!-- قسم الأدوات -->
+    <section id="tools" class="tools">
+        <div class="container">
+            <h2 class="section-title">أدوات البرمجة المساعدة</h2>
+            <p class="section-subtitle">مجموعة من الأدوات المصممة لتسهيل تعلم البرمجة</p>
+            
+            <div class="tools-grid">8
+                <div class="tool-card">
+                    <div class="tool-icon">
+                        <i class="fas fa-code"></i>
+                    </div>
+                    <h3>محرر برمجة مبسط</h3>
+                    <p>محرر نصوص مخصص للبرمجة مع دعم للألوان والتباعد المناسب</p>
+                    <button class="btn btn-outline" onclick="openCodeEditor()">جرب الآن</button>
+                </div>
+                
+                <div class="tool-card">
+                    <div class="tool-icon">
+                        <i class="fas fa-keyboard"></i>
+                    </div>
+                    <h3>لوحة مفاتيح افتراضية</h3>
+                    <p>لوحة مفاتيح على الشاشة للمستخدمين الذين يواجهون صعوبة في الكتابة</p>
+                    <button class="btn btn-outline" onclick="openVirtualKeyboard()">فتح لوحة المفاتيح</button>
+                </div>
+                
+                <div class="tool-card">
+                    <div class="tool-icon">
+                        <i class="fas fa-puzzle-piece"></i>
+                    </div>
+                    <h3>برمجة مرئية</h3>
+                    <p>تعلم البرمجة من خلال تجميع الكتل المرئية بدون كتابة كود</p>
+                    <button class="btn btn-outline" onclick="openVisualProgramming()">ابدأ التعلم</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- قسم عن الموقع -->
+    <section id="about" class="about">
+        <div class="container">
+            <h2 class="section-title">عن منصة "برمِج"</h2>
+            <div class="about-content">
+                <div class="about-text">
+                    <p>نحن نؤمن بأن تعلم البرمجة يجب أن يكون متاحًا للجميع بغض النظر عن قدراتهم الجسدية أو الإدراكية. لهذا السبب قمنا بتصميم منصة "برمِج" لتكون أول منصة عربية متخصصة في تعليم البرمجة لذوي الاحتياجات الخاصة.</p>
+                    
+                    <div class="features">
+                        <div class="feature">
+                            <i class="fas fa-eye"></i>
+                            <h4>دعم ضعاف البصر</h4>
+                            <p>واجهة قابلة للتكبير، ألوان عالية التباين، ودعم قارئ الشاشة.</p>
+                        </div>
+                        
+                        <div class="feature">
+                            <i class="fas fa-deaf"></i>
+                            <h4>دعم ضعاف السمع</h4>
+                            <p>جميع الدروس تحتوي على نصوص مكتوبة وترجمة واضحة.</p>
+                        </div>
+                        
+                        <div class="feature">
+                            <i class="fas fa-wheelchair"></i>
+                            <h4>دعم ذوي الإعاقة الحركية</h4>
+                            <p>تنقل سهل باستخدام لوحة المفاتيح وأزرار كبيرة الحجم.</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="about-image">
+                    <img src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" alt="مجموعة متنوعة من الأشخاص يتعلمون معًا">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- محرر الأكواد المبسط -->
+    <div class="code-editor-modal" id="codeEditorModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>محرر الأكواد المبسط</h3>
+                <button class="close-btn" onclick="closeCodeEditor()">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="code-toolbar">
+                    <button class="code-btn" onclick="runCode()"><i class="fas fa-play"></i> تشغيل الكود</button>
+                    <button class="code-btn" onclick="clearCode()"><i class="fas fa-trash"></i> مسح الكود</button>
+                    <button class="code-btn" onclick="insertSampleCode()"><i class="fas fa-code"></i> إدراج مثال</button>
+                </div>
+                <textarea id="codeArea" dir="ltr" placeholder="اكتب كودك هنا...">console.log("مرحبًا بالعالم!");
+// جرب هذا المثال البسيط</textarea>
+                <div class="code-output">
+                    <h4>النتيجة:</h4>
+                    <div id="outputArea"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- لوحة المفاتيح الافتراضية -->
+    <div class="keyboard-modal" id="keyboardModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>لوحة المفاتيح الافتراضية</h3>
+                <button class="close-btn" onclick="closeVirtualKeyboard()">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="keyboard-container" id="keyboardContainer">
+                    <!-- سيتم إنشاء لوحة المفاتيح عبر JavaScript -->
+                </div>
+                <div class="keyboard-text">
+                    <input type="text" id="keyboardInput" placeholder="اضغط على الأزرار لكتابة النص هنا">
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- تذييل الصفحة -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-logo">
+                    <h3>برمِج</h3>
+                    <p>تعلم البرمجة للجميع</p>
+                </div>
+                
+                <div class="footer-links">
+                    <h4>روابط سريعة</h4>
+                    <a href="#home">الرئيسية</a>
+                    <a href="#courses">الدروس</a>
+                    <a href="#tools">الأدوات</a>
+                    <a href="#accessibility">خيارات الوصول</a>
+                </div>
+                
+                <div class="footer-contact">
+                    <h4>تواصل معنا</h4>
+                    <p><i class="fas fa-envelope"></i> info@barmej.com</p>
+                    <p><i class="fas fa-phone"></i> +<9></   9>66 123 456 789</p>
+                    <div class="social-icons">
+                        <a href="#" aria-label="فيسبوك"><i class="fab fa-facebook"></i></a>
+                        <a href="#" aria-label="تويتر"><i class="fab fa-twitter"></i></a>
+                        <a href="#" aria-label="يوتيوب"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>جميع الحقوق محفوظة &copy; 2026 برمِج. تم التصميم مع مراعاة إمكانية الوصول للجميع.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+    
+    // script.js
+
+// بيانات الدروس
+const coursesData = [
+    {
+        id: 1,
+        title: "أساسيات البرمجة للمبتدئين",
+        description: "تعلم المفاهيم الأساسية للبرمجة مع أمثلة بسيطة وتطبيقات عملية.",
+        image: "https://images.unsplash.com/photo-1516116216624-53e697fedbea?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80",
+        duration: "4 ساعات",
+        tags: ["visual", "cognitive"],
+        category: "all"
+    },
+    {
+        id: 2,
+        title: "البرمجة باستخدام الكتل المرئية",
+        description: "تعلم البرمجة من خلال سحب وإفلات الكتل البرمجية بدون كتابة كود.",
+        image: "https://images.unsplash.com/photo-1611224923853-80b023f02d71?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80",
+        duration: "6 ساعات",
+        tags: ["visual", "motor", "cognitive"],
+        category: "visual"
+    },
+    {
+        id: 3,
+        title: "تطوير تطبيقات الويب البسيطة",
+        description: "تعلم كيفية إنشاء مواقع وتطبيقات ويب تفاعلية باستخدام HTML وCSS وJavaScript.",
+        image: "https://images.unsplash.com/photo-1555066931-4365d14bab8c?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80",
+        duration: "10 ساعات",
+        tags: ["visual", "cognitive"],
+        category: "all"
+    },
+    {
+        id: 4,
+        title: "البرمجة باستخدام الأوامر الصوتية",
+        description: "تعلم كيفية كتابة الكود باستخدام الأوامر الصوتية للمستخدمين الذين يواجهون صعوبة في الكتابة.",
+        image: "https://images.unsplash.com/photo-1589256469067-ea99122bbdc4?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80",
+        duration: "5 ساعات",
+        tags: ["hearing", "motor"],
+        category: "hearing"
+    },
+    {
+        id: 5,
+        title: "تصميم واجهات المستخدم المساعدة",
+        description: "تعلم كيفية تصميم واجهات مستخدم سهلة الاستخدام ويمكن الوصول إليها.",
+        image: "https://images.unsplash.com/photo-1551650975-87deedd944c3?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80",
+        duration: "8 ساعات",
+        tags: ["visual", "cognitive"],
+        category: "all"
+    },
+    {
+        id: 6,
+        title: "البرمجة باستخدام لوحة المفاتيح البديلة",
+        description: "تعلم البرمجة باستخدام أدوات إدخال بديلة مثل لوحات المفاتيح الخاصة والعينين.",
+        image: "https://images.unsplash.com/photo-1545235617-9465d2a55698?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80",
+        duration: "7 ساعات",
+        tags: ["motor", "visual"],
+        category: "motor"
+    }
+];
+
+// تهيئة الصفحة عند التحميل
+document.addEventListener('DOMContentLoaded', function() {
+    // تهيئة القائمة المتحركة للهواتف
+    initMobileMenu();
+    
+    // تحميل الدروس
+    loadCourses();
+    
+    // تهيئة خيارات إمكانية الوصول
+    initAccessibilityOptions();
+    
+    // تهيئة لوحة المفاتيح الافتراضية
+    initVirtualKeyboard();
+    
+    // تهيئة مرشحات الدروس
+    initCourseFilters();
+});
+
+// تهيئة القائمة المتحركة للهواتف
+function initMobileMenu() {
+    const menuToggle = document.getElementById('menuToggle');
+    const navLinks = document.querySelector('.nav-links');
+    
+    if (menuToggle) {
+        menuToggle.addEventListener('click', function() {
+            navLinks.classList.toggle('active');
+            const icon = this.querySelector('i');
+            if (icon.classList.contains('fa-bars')) {
+                icon.classList.remove('fa-bars');
+                icon.classList.add('fa-times');
+            } else {
+                icon.classList.remove('fa-times');
+                icon.classList.add('fa-bars');
+            }
+        });
+    }
+    
+    // إغلاق القائمة عند النقر على رابط
+    document.querySelectorAll('.nav-links a').forEach(link => {
+        link.addEventListener('click', function() {
+            navLinks.classList.remove('active');
+            const icon = menuToggle.querySelector('i');
+            if (icon) {
+                icon.classList.remove('fa-times');
+                icon.classList.add('fa-bars');
+            }
+        });
+    });
+}
+
+// تحميل وعرض الدروس
+function loadCourses(filter = 'all') {
+    const coursesGrid = document.querySelector('.courses-grid');
+    
+    if (!coursesGrid) return;
+    
+    // مسح المحتوى الحالي
+    coursesGrid.innerHTML = '';
+    
+    // تصفية الدورات بناءً على الفلتر
+    let filteredCourses = coursesData;
+    if (filter !== 'all') {
+        filteredCourses = coursesData.filter(course => course.tags.includes(filter));
+    }
+    
+    // إنشاء وعرض البطاقات
+    filteredCourses.forEach(course => {
+        const courseCard = document.createElement('div');
+        courseCard.className = 'course-card';
+        
+        // إنشاء العلامات
+        let tagsHTML = '';
+        course.tags.forEach(tag => {
+            let tagText = '';
+            switch(tag) {
+                case 'visual': tagText = 'تعليم بصري'; break;
+                case 'hearing': tagText = 'تعليم سمعي'; break;
+                case 'motor': tagText = 'تعليم حركي'; break;
+                case 'cognitive': tagText = 'تعليم إدراكي'; break;
+            }
+            tagsHTML += `<span class="course-tag ${tag}">${tagText}</span>`;
+        });
+        
+        courseCard.innerHTML = `
+            <div class="course-image">
+                <img src="${course.image}" alt="${course.title}">
+            </div>
+            <div class="course-content">
+                <div class="course-tags">
+                    ${tagsHTML}
+                </div>
+                <h3>${course.title}</h3>
+                <p>${course.description}</p>
+                <div class="course-meta">
+                    <button class="btn btn-primary" onclick="startCourse(${course.id})">ابدأ الدرس</button>
+                    <div class="course-duration">
+                        <i class="far fa-clock"></i>
+                        <span>${course.duration}</span>
+                    </div>
+                </div>
+            </div>
+        `;
+        
+        coursesGrid.appendChild(courseCard);
+    });
+}
+
+// تهيئة مرشحات الدروس
+function initCourseFilters() {
+    const filterButtons = document.querySelectorAll('.filter-btn');
+    
+    filterButtons.forEach(button => {
+        button.addEventListener('click', function() {
+            // إزالة النشاط من جميع الأزرار
+            filterButtons.forEach(btn => btn.classList.remove('active'));
+            
+            // إضافة النشاط للزر الحالي
+            this.classList.add('active');
+            
+            // تحميل الدورات بناءً على الفلتر
+            const filter = this.getAttribute('data-filter');
+            loadCourses(filter);
+        });
+    });
+}
+
+// تهيئة خيارات إمكانية الوصول
+function initAccessibilityOptions() {
+    // تكبير الخط
+    document.getElementById('increaseFont').addEventListener('click', function() {
+        const currentSize = parseFloat(getComputedStyle(document.body).fontSize);
+        document.body.style.fontSize = (currentSize + 1) + 'px';
+    });
+    
+    // تصغير الخط
+    document.getElementById('decreaseFont').addEventListener('click', function() {
+        const currentSize = parseFloat(getComputedStyle(document.body).fontSize);
+        if (currentSize > 14) {
+            document.body.style.fontSize = (currentSize - 1) + 'px';
+        }
+    });
+    
+    // تبديل التباين العالي
+    document.getElementById('highContrast').addEventListener('click', function() {
+        document.body.classList.toggle('high-contrast');
+        const icon = this.querySelector('i');
+        if (document.body.classList.contains('high-contrast')) {
+            icon.classList.remove('fa-adjust');
+            icon.classList.add('fa-sun');
+        } else {
+            icon.classList.remove('fa-sun');
+            icon.classList.add('fa-adjust');
+        }
+    });
+    
+    // تحويل النص إلى كلام
+    let speechActive = false;
+    let speechUtterance = null;
+    
+    document.getElementById('textToSpeech').addEventListener('click', function() {
+        if ('speechSynthesis' in window) {
+            // إيقاف أي كلام سابق
+            speechSynthesis.cancel();
+            
+            // جمع النصوص من الصفحة
+            const pageText = getPageText();
+            
+            // إنشاء كائن كلام
+            speechUtterance = new SpeechSynthesisUtterance(pageText);
+            speechUtterance.lang = 'ar-SA';
+            speechUtterance.rate = 0.9;
+            speechUtterance.pitch = 1;
+            
+            // بدء الكلام
+            speechSynthesis.speak(speechUtterance);
+            speechActive = true;
+        } else {
+            alert('عذرًا، متصفحك لا يدعم خاصية تحويل النص إلى كلام.');
+        }
+    });
+    
+    // إيقاف الكلام
+    document.getElementById('stopSpeech').addEventListener('click', function() {
+        if ('speechSynthesis' in window && speechActive) {
+            speechSynthesis.cancel();
+            speechActive = false;
+        }
+    });
+}
+
+// الحصول على النصوص من الصفحة للقراءة
+function getPageText() {
+    const mainContent = document.querySelector('main') || document.body;
+    const textElements = mainContent.querySelectorAll('h1, h2, h3, h4, h5, h6, p, li, button, a');
+    
+    let text = '';
+    textElements.forEach(element => {
+        // استبعاد العناصر المخفية
+        if (element.offsetParent !== null && element.textContent.trim() !== '') {
+            text += element.textContent.trim() + '. ';
+        }
+    });
+    
+    return text;
+}
+
+// تهيئة لوحة المفاتيح الافتراضية
+function initVirtualKeyboard() {
+    const keyboardContainer = document.getElementById('keyboardContainer');
+    if (!keyboardContainer) return;
+    
+    const keyboardLayout = [
+        ['1', '2', '3', '4', '5', '6', '7', '8', '9', '0', '<-'],
+        ['q', 'w', 'e', 'r', 't', 'y', 'u', 'i', 'o', 'p'],
+        ['a', 's', 'd', 'f', 'g', 'h', 'j', 'k', 'l', 'enter'],
+        ['z', 'x', 'c', 'v', 'b', 'n', 'm', ',', '.', '?'],
+        ['space']
+    ];
+    
+    keyboardLayout.forEach(row => {
+        const rowElement = document.createElement('div');
+        rowElement.className = 'keyboard-row';
+        
+        row.forEach(key => {
+            const keyElement = document.createElement('div');
+            keyElement.className = 'keyboard-key';
+            keyElement.textContent = key;
+            
+            if (key === 'space') {
+                keyElement.classList.add('space');
+                keyElement.textContent = 'مسافة';
+            }
+            
+            if (key === '<-') {
+                keyElement.innerHTML = '<i class="fas fa-backspace"></i>';
+            }
+            
+            if (key === 'enter') {
+                keyElement.textContent = 'دخول';
+            }
+            
+            keyElement.addEventListener('click', function() {
+                const inputField = document.getElementById('keyboardInput');
+                if (!inputField) return;
+                
+                if (key === '<-') {
+                    // مسح الحرف الأخير
+                    inputField.value = inputField.value.slice(0, -1);
+                } else if (key === 'enter') {
+                    // إضافة سطر جديد
+                    inputField.value += '\n';
+                } else if (key === 'space') {
+                    // إضافة مسافة
+                    inputField.value += ' ';
+                } else {
+                    // إضافة الحرف
+                    inputField.value += key;
+                }
+                
+                // التركيز على حقل الإدخال
+                inputField.focus();
+            });
+            
+            rowElement.appendChild(keyElement);
+        });
+        
+        keyboardContainer.appendChild(rowElement);
+    });
+}
+
+// فتح محرر الأكواد
+function openCodeEditor() {
+    document.getElementById('codeEditorModal').style.display = 'flex';
+}
+
+// إغلاق محرر الأكواد
+function closeCodeEditor() {
+    document.getElementById('codeEditorModal').style.display = 'none';
+}
+
+// تشغيل الكود في المحرر
+function runCode() {
+    const codeArea = document.getElementById('codeArea');
+    const outputArea = document.getElementById('outputArea');
+    
+    if (!codeArea || !outputArea) return;
+    
+    try {
+        // الحصول على الكود
+        const code = codeArea.value;
+        
+        // محاولة تشغيل الكود (بشكل محدود لأسباب أمنية)
+        let output = '';
+        
+        // محاكاة تشغيل الكود البسيط
+        if (code.includes('console.log')) {
+            // استخراج النص داخل console.log
+            const matches = code.match(/console\.log\(["']([^"']+)["']\)/);
+            if (matches && matches[1]) {
+                output = matches[1];
+            }
+        }
+        
+        // عرض النتيجة
+        outputArea.innerHTML = `<p>${output || 'تم تنفيذ الكود بنجاح!'}</p>`;
+    } catch (error) {
+        outputArea.innerHTML = `<p style="color: var(--danger-color)">خطأ: ${error.message}</p>`;
+    }
+}
+
+// مسح الكود في المحرر
+function clearCode() {
+    const codeArea = document.getElementById('codeArea');
+    const outputArea = document.getElementById('outputArea');
+    
+    if (codeArea) codeArea.value = '';
+    if (outputArea) outputArea.innerHTML = '';
+}
+
+// إدراج نموذج كود
+function insertSampleCode() {
+    const codeArea = document.getElementById('codeArea');
+    if (codeArea) {
+        codeArea.value = `// مثال برنامج بسيط
+console.log("مرحبًا، أنا أتعلم البرمجة!");
+
+// دالة لجمع رقمين
+function جمع(أ, ب) {
+    return أ + ب;
+}
+
+// استدعاء الدالة وعرض النتيجة
+const نتيجة = جمع(5, 3);
+console.log("نتيجة جمع 5 و 3 هي: " + نتيجة);`;
+    }
+}
+
+// فتح لوحة المفاتيح الافتراضية
+function openVirtualKeyboard() {
+    document.getElementById('keyboardModal').style.display = 'flex';
+}
+
+// إغلاق لوحة المفاتيح الافتراضية
+function closeVirtualKeyboard() {
+    document.getElementById('keyboardModal').style.display = 'none';
+}
+
+// فتح برمجة مرئية
+function openVisualProgramming() {
+    alert('سيتم تفعيل ميزة البرمجة المرئية قريبًا!');
+}
+
+// بدء دورة تعليمية
+function startCourse(courseId) {
+    const course = coursesData.find(c => c.id === courseId);
+    if (course) {
+        alert(`بدأت دورة "${course.title}" بنجاح! سيتم توجيهك إلى صفحة الدرس.`);
+        // في التطبيق الحقيقي، هنا سيتم توجيه المستخدم إلى صفحة الدرس
+    }
+}
+    
+    </script>
+</body>
+</html>
